@@ -2,11 +2,11 @@
 -- progress and questions
 
 insert into users (email, name, passwordHash, role) values
-  ('iris@lecturemint.test',  'Iris Calder',   crypt('watercolor', genSalt('bf', 12)), 'instructor'),
-  ('maya@lecturemint.test',  'Maya Okafor',   crypt('paintalong', genSalt('bf', 12)), 'student'),
-  ('theo@lecturemint.test',  'Theo Lindqvist', crypt('paintalong', genSalt('bf', 12)), 'student'),
-  ('priya@lecturemint.test', 'Priya Raman',   crypt('paintalong', genSalt('bf', 12)), 'student'),
-  ('sam@lecturemint.test',   'Sam Whitaker',  crypt('paintalong', genSalt('bf', 12)), 'student');
+  ('iris@example.com',  'Iris Calder',   crypt('watercolor', genSalt('bf', 12)), 'instructor'),
+  ('maya@example.com',  'Maya Okafor',   crypt('paintalong', genSalt('bf', 12)), 'student'),
+  ('theo@example.com',  'Theo Lindqvist', crypt('paintalong', genSalt('bf', 12)), 'student'),
+  ('priya@example.com', 'Priya Raman',   crypt('paintalong', genSalt('bf', 12)), 'student'),
+  ('sam@example.com',   'Sam Whitaker',  crypt('paintalong', genSalt('bf', 12)), 'student');
 
 insert into courses (slug, title, tagline, level, priceCents, coverAsset, published, createdAt, description) values
   ('wet-on-wet-skies', 'Wet-on-Wet Skies', 'Graded washes, soft clouds and glowing sunsets on damp paper.', 'Beginner', 4900, 'wet-on-wet-skies', true, now() - interval '90 days',
@@ -279,13 +279,13 @@ Paint along with the video, pausing as often as you need.$n$)
 insert into purchases (userId, courseId, amountCents, status, paidAt, createdAt)
 select u.id, c.id, c.priceCents, 'paid', now() - (v.daysAgo || ' days')::interval, now() - (v.daysAgo || ' days')::interval
   from (values
-    ('maya@lecturemint.test',  'wet-on-wet-skies',     80),
-    ('maya@lecturemint.test',  'botanical-watercolor', 41),
-    ('theo@lecturemint.test',  'wet-on-wet-skies',     22),
-    ('priya@lecturemint.test', 'wet-on-wet-skies',     65),
-    ('priya@lecturemint.test', 'botanical-watercolor', 50),
-    ('priya@lecturemint.test', 'loose-landscapes',      9),
-    ('sam@lecturemint.test',   'loose-landscapes',     18)
+    ('maya@example.com',  'wet-on-wet-skies',     80),
+    ('maya@example.com',  'botanical-watercolor', 41),
+    ('theo@example.com',  'wet-on-wet-skies',     22),
+    ('priya@example.com', 'wet-on-wet-skies',     65),
+    ('priya@example.com', 'botanical-watercolor', 50),
+    ('priya@example.com', 'loose-landscapes',      9),
+    ('sam@example.com',   'loose-landscapes',     18)
   ) as v(email, slug, daysAgo)
   join users u on u.email = v.email
   join courses c on c.slug = v.slug;
@@ -294,13 +294,13 @@ select u.id, c.id, c.priceCents, 'paid', now() - (v.daysAgo || ' days')::interva
 insert into lessonProgress (userId, lessonId)
 select u.id, l.id
   from (values
-    ('maya@lecturemint.test',  'wet-on-wet-skies',     6),
-    ('maya@lecturemint.test',  'botanical-watercolor', 3),
-    ('theo@lecturemint.test',  'wet-on-wet-skies',     2),
-    ('priya@lecturemint.test', 'wet-on-wet-skies',     4),
-    ('priya@lecturemint.test', 'botanical-watercolor', 7),
-    ('priya@lecturemint.test', 'loose-landscapes',     1),
-    ('sam@lecturemint.test',   'loose-landscapes',     5)
+    ('maya@example.com',  'wet-on-wet-skies',     6),
+    ('maya@example.com',  'botanical-watercolor', 3),
+    ('theo@example.com',  'wet-on-wet-skies',     2),
+    ('priya@example.com', 'wet-on-wet-skies',     4),
+    ('priya@example.com', 'botanical-watercolor', 7),
+    ('priya@example.com', 'loose-landscapes',     1),
+    ('sam@example.com',   'loose-landscapes',     5)
   ) as v(email, slug, done)
   join users u on u.email = v.email
   join courses c on c.slug = v.slug
@@ -309,21 +309,21 @@ select u.id, l.id
 insert into questions (id, lessonId, parentId, userId, userName, fromInstructor, body, createdAt)
 select v.id::uuid, l.id, v.parentId::uuid, u.id, u.name, u.role = 'instructor', v.body, now() - (v.hoursAgo || ' hours')::interval
   from (values
-    ('019a0000-0000-7000-8000-000000000001', null, 'wet-on-wet-skies', 3, 'theo@lecturemint.test', 30,
+    ('019a0000-0000-7000-8000-000000000001', null, 'wet-on-wet-skies', 3, 'theo@example.com', 30,
      'My graded wash keeps getting stripes halfway down. I am using a size 12 round. Is the brush too small?'),
-    ('019a0000-0000-7000-8000-000000000002', '019a0000-0000-7000-8000-000000000001', 'wet-on-wet-skies', 3, 'iris@lecturemint.test', 26,
+    ('019a0000-0000-7000-8000-000000000002', '019a0000-0000-7000-8000-000000000001', 'wet-on-wet-skies', 3, 'iris@example.com', 26,
      'Probably, yes. A round holds less water, so each band dries before you reach it. Try a 1" flat, and mix twice as much paint as you think you need. Tilt the board a little more too.'),
-    ('019a0000-0000-7000-8000-000000000003', null, 'wet-on-wet-skies', 5, 'priya@lecturemint.test', 52,
+    ('019a0000-0000-7000-8000-000000000003', null, 'wet-on-wet-skies', 5, 'priya@example.com', 52,
      'Lifting works great with ultramarine but my phthalo sky will not budge. Any way to rescue it?'),
-    ('019a0000-0000-7000-8000-000000000004', '019a0000-0000-7000-8000-000000000003', 'wet-on-wet-skies', 5, 'iris@lecturemint.test', 49,
+    ('019a0000-0000-7000-8000-000000000004', '019a0000-0000-7000-8000-000000000003', 'wet-on-wet-skies', 5, 'iris@example.com', 49,
      'Phthalo stains the paper fibres, so it will only lift a little. Once dry, scrub gently with a damp synthetic brush and blot. For the next one, save phthalo for a glaze on top.'),
-    ('019a0000-0000-7000-8000-000000000005', null, 'botanical-watercolor', 2, 'maya@lecturemint.test', 5,
+    ('019a0000-0000-7000-8000-000000000005', null, 'botanical-watercolor', 2, 'maya@example.com', 5,
      'How long should I wait between glazes? Mine look dry after five minutes but the next layer still lifts the first.'),
-    ('019a0000-0000-7000-8000-000000000006', null, 'loose-landscapes', 4, 'sam@lecturemint.test', 3,
+    ('019a0000-0000-7000-8000-000000000006', null, 'loose-landscapes', 4, 'sam@example.com', 3,
      'Do you ever use masking fluid for the sky holes, or is that cheating in a loose painting?'),
-    ('019a0000-0000-7000-8000-000000000007', null, 'wet-on-wet-skies', 1, 'maya@lecturemint.test', 200,
+    ('019a0000-0000-7000-8000-000000000007', null, 'wet-on-wet-skies', 1, 'maya@example.com', 200,
      'Is 300 gsm student-grade paper okay to start with, or should I get cotton paper right away?'),
-    ('019a0000-0000-7000-8000-000000000008', '019a0000-0000-7000-8000-000000000007', 'wet-on-wet-skies', 1, 'iris@lecturemint.test', 190,
+    ('019a0000-0000-7000-8000-000000000008', '019a0000-0000-7000-8000-000000000007', 'wet-on-wet-skies', 1, 'iris@example.com', 190,
      'Cotton makes wet-on-wet much easier because it stays damp longer. Use student paper for exercises and save a few cotton sheets for finished skies.')
   ) as v(id, parentId, slug, position, email, hoursAgo, body)
   join users u on u.email = v.email

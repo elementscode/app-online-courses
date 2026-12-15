@@ -24,11 +24,11 @@ interface DemoLogin {
 }
 
 export const DEMO_LOGINS: DemoLogin[] = [
-  { id: "iris", name: "Iris Calder", email: "iris@lecturemint.test", password: "watercolor", role: "Instructor" },
-  { id: "maya", name: "Maya Okafor", email: "maya@lecturemint.test", password: "paintalong", role: "2 courses" },
-  { id: "theo", name: "Theo Lindqvist", email: "theo@lecturemint.test", password: "paintalong", role: "1 course" },
-  { id: "priya", name: "Priya Raman", email: "priya@lecturemint.test", password: "paintalong", role: "3 courses" },
-  { id: "sam", name: "Sam Whitaker", email: "sam@lecturemint.test", password: "paintalong", role: "1 course" },
+  { id: "iris", name: "Iris Calder", email: "iris@example.com", password: "watercolor", role: "Instructor" },
+  { id: "maya", name: "Maya Okafor", email: "maya@example.com", password: "paintalong", role: "2 courses" },
+  { id: "theo", name: "Theo Lindqvist", email: "theo@example.com", password: "paintalong", role: "1 course" },
+  { id: "priya", name: "Priya Raman", email: "priya@example.com", password: "paintalong", role: "3 courses" },
+  { id: "sam", name: "Sam Whitaker", email: "sam@example.com", password: "paintalong", role: "1 course" },
 ];
 
 function onSubmit(form: SigninForm, next: string) {
