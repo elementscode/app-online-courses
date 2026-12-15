@@ -1,16 +1,16 @@
 @layer tokens {
   :root {
-    --brand-50: oklch(0.975 0.014 172);
-    --brand-100: oklch(0.945 0.03 172);
-    --brand-200: oklch(0.89 0.055 172);
-    --brand-300: oklch(0.82 0.085 172);
-    --brand-400: oklch(0.72 0.11 172);
-    --brand-500: oklch(0.62 0.115 172);
-    --brand-600: oklch(0.52 0.1 174);
-    --brand-700: oklch(0.44 0.085 176);
-    --brand-800: oklch(0.35 0.066 178);
-    --brand-900: oklch(0.26 0.046 180);
-    --brand-950: oklch(0.18 0.03 182);
+    --brand-50: oklch(0.975 0.014 257);
+    --brand-100: oklch(0.945 0.03 257);
+    --brand-200: oklch(0.89 0.055 257);
+    --brand-300: oklch(0.82 0.085 257);
+    --brand-400: oklch(0.72 0.11 257);
+    --brand-500: oklch(0.62 0.115 257);
+    --brand-600: oklch(0.52 0.1 257);
+    --brand-700: oklch(0.44 0.085 257);
+    --brand-800: oklch(0.35 0.066 257);
+    --brand-900: oklch(0.26 0.046 257);
+    --brand-950: oklch(0.18 0.03 257);
     --accent: var(--brand-600);
     --accent-deep: var(--brand-700);
     --accent-soft: var(--brand-50);

@@ -1,0 +1,67 @@
+{
+  "base": "http://localhost:4129",
+  "out": "/Users/cmather/elements/projects/demos/_shots/online-courses",
+  "debugPort": 9429,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "type": "input[name=email]",
+      "text": "iris@lecturemint.test"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "watercolor"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "wait": 800
+    },
+    {
+      "shot": "catalog",
+      "scrollY": 480
+    },
+    {
+      "goto": "/admin"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "studio"
+    },
+    {
+      "goto": "/admin/questions"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "questions"
+    },
+    {
+      "eval": "document.querySelector('a[href*=\"/lessons/\"]').click()"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "shot": "lesson"
+    }
+  ]
+}

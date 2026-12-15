@@ -1,0 +1,82 @@
+{
+  "app": "lecturemint",
+  "slug": "online-courses",
+  "name": "Online Courses",
+  "kind": "online course site",
+  "lede": "An open source online course site for an instructor who sells video courses, with card checkout, lesson videos with notes, progress tracking and live student questions. You customize the online course site with your AI agent as your teaching business changes.",
+  "features": [
+    {
+      "title": "Course catalog",
+      "text": "Visitors browse the published courses with a cover image, level and price."
+    },
+    {
+      "title": "Card checkout",
+      "text": "A student buys a course by card through Stripe, and the course opens for that student after payment."
+    },
+    {
+      "title": "Lesson videos",
+      "text": "Each lesson shows its video, its written notes and a list of the course's lessons."
+    },
+    {
+      "title": "Progress",
+      "text": "A student marks lessons complete and sees how many lessons of the course are done."
+    },
+    {
+      "title": "Student questions",
+      "text": "A student asks a question under a lesson. The instructor replies from the studio and the reply appears on the lesson."
+    },
+    {
+      "title": "Studio",
+      "text": "The instructor sees revenue, students, average completion and recent sales, and edits courses, lessons, covers and videos."
+    }
+  ],
+  "shots": [
+    {
+      "key": "catalog",
+      "label": "Catalog",
+      "text": "The home page with the instructor's introduction and a card for each published course."
+    },
+    {
+      "key": "studio",
+      "label": "Studio",
+      "text": "The instructor's overview with revenue, students, completion and the recent sales of each course."
+    },
+    {
+      "key": "questions",
+      "label": "Questions",
+      "text": "The questions students asked under lessons that are waiting for a reply from the instructor."
+    },
+    {
+      "key": "lesson",
+      "label": "Lesson",
+      "text": "A lesson with its video, notes, a Mark complete button and the course's lesson list."
+    }
+  ],
+  "requests": [
+    "Add a certificate of completion that a student can download when every lesson in a course is marked complete.",
+    "Let me sell a bundle of all three courses at a discount.",
+    "Email me when a student asks a new question under a lesson."
+  ],
+  "parts": [
+    {
+      "title": "Sign-in and sessions",
+      "text": "Student and instructor accounts, with the studio open only to the instructor."
+    },
+    {
+      "title": "Live tables",
+      "text": "Student questions and the instructor's replies appear on every open lesson and studio page."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly to buy a course, mark a lesson complete and save a course."
+    },
+    {
+      "title": "File uploads",
+      "text": "The instructor uploads cover images and lesson videos from the studio."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample courses, and the build applies each file."
+    }
+  ]
+}
